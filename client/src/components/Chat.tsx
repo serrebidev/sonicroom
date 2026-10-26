@@ -3,6 +3,7 @@ import { Send, X } from "lucide-react";
 import { useRoomStore, type ChatAnnounceMode } from "../stores/room";
 import { relativeTime, messageContent, META_SEP } from "../lib/chat";
 import { warmUpTts } from "../lib/tts";
+import { altKeyLabel } from "../lib/keys";
 import { m } from "../paraglide/messages.js";
 
 interface ChatProps {
@@ -199,11 +200,13 @@ export function Chat({ onSend, onClose, focusSignal, composer = "on" }: ChatProp
             >
               {msg.kind ? (
                 <span className="text-xs italic text-sonic-400">
-                  {msg.kind === "join"
-                    ? m.chat_joined({ name: msg.sender })
-                    : msg.kind === "leave"
-                      ? m.chat_left({ name: msg.sender })
-                      : msg.text}
+                  {msg.kind === "join" ? (
+                    m.chat_joined({ name: msg.sender })
+                  ) : msg.kind === "leave" ? (
+                    m.chat_left({ name: msg.sender })
+                  ) : (
+                    <span lang={msg.lang}>{msg.text}</span>
+                  )}
                   {META_SEP}
                   {relativeTime(msg.ts, now)}
                 </span>
@@ -259,7 +262,7 @@ export function Chat({ onSend, onClose, focusSignal, composer = "on" }: ChatProp
             <Send className="h-4 w-4" />
           </button>
           <p id="chat-input-help" className="sr-only">
-            {m.chat_help()}
+            {m.chat_help({ alt: altKeyLabel() })}
           </p>
         </form>
       )}

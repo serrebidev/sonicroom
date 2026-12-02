@@ -12,6 +12,7 @@ import { statSync } from "node:fs";
 import { createSocket } from "node:dgram";
 import path from "node:path";
 import type { RtpParameters, RtpCapabilities } from "mediasoup/types";
+import { lowerPriority } from "./audio-sources.js";
 import {
   PortAllocator,
   buildSdp,
@@ -598,7 +599,7 @@ export class RecordingManager {
     const args = isVideoTrack(track)
       ? buildTrackMp4Args({ video: track.video, audio: track.audio, totalMs: track.totalMs })
       : buildPadArgs(track);
-    return this.deps.spawn(this.deps.ffmpegPath, args);
+    return lowerPriority(this.deps.spawn(this.deps.ffmpegPath, args));
   }
 
   // Spawn a one-shot ffmpeg that mixes the capture files into a single
@@ -616,7 +617,7 @@ export class RecordingManager {
     const args = buildMixArgs(inputs);
     this.deps.log(`mixing ${inputs.length} stream(s) for ${rec.id} (room "${rec.room}")`);
     return {
-      proc: this.deps.spawn(this.deps.ffmpegPath, args),
+      proc: lowerPriority(this.deps.spawn(this.deps.ffmpegPath, args)),
       container: "ogg",
       contentType: "audio/ogg",
     };
@@ -645,7 +646,7 @@ export class RecordingManager {
       `mixing ${video.length} picture(s) + ${audio.length} sound track(s) to MP4 for ${rec.id}`,
     );
     return {
-      proc: this.deps.spawn(this.deps.ffmpegPath, args),
+      proc: lowerPriority(this.deps.spawn(this.deps.ffmpegPath, args)),
       container: "mp4",
       contentType: "video/mp4",
     };

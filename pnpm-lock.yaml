@@ -118,8 +118,8 @@ importers:
         specifier: ^5.1.0
         version: 5.2.1(supports-color@10.2.2)
       mediasoup:
-        specifier: ^3.20.4
-        version: 3.20.4
+        specifier: ^3.20.6
+        version: 3.20.6
       socket.io:
         specifier: ^4.8.1
         version: 4.8.3(supports-color@10.2.2)
@@ -2353,8 +2353,8 @@ packages:
     resolution: {integrity: sha512-FL6RlsGwvmXbXkbMoc1eW2EqW7k8Cw/Mhls3QewQXH+mioWVeVNWjzcDPmTZ3Sw+mua/n0IH5C/ntuVsx+KegA==}
     engines: {node: '>=22'}
 
-  mediasoup@3.20.4:
-    resolution: {integrity: sha512-Q95X0eLNmmUx2wPZsKFFhrbO6W6A872vCfLA779bwsl2LpviEq1ZUdIalBd6ywNYzE+8L+j1/pUHr8xHceWKhg==}
+  mediasoup@3.20.6:
+    resolution: {integrity: sha512-1HR64w6Oj6VI29/l1o1DZ/IIAU28G/BvqJKJLLqoKP3P+4ykYvfO2+LZvui/DV4giiz0wMhC4N7HxLP1fvmTtw==}
     engines: {node: '>=22'}
 
   merge-descriptors@2.0.0:
@@ -5582,7 +5582,7 @@ snapshots:
       sdp-transform: 3.0.0
       supports-color: 10.2.2
 
-  mediasoup@3.20.4:
+  mediasoup@3.20.6:
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       flatbuffers: 25.9.23

@@ -17,9 +17,9 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "cross-env": "^7.0.3",
-    "electron": "^42.0.0",
+    "electron": "^42.11.16",
     "electron-builder": "^26.0.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.1",
     "typescript": "^5.8.3"
   }
 }
